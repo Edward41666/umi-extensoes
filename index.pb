@@ -1,5 +1,37 @@
 
-Õ
-90aMang√° PT50apt-BR7390ahttps://github.com/Edward41666/umi-extensoes/releases/download/v1.0/manga-pt.mi (
-80aAnime PT50apt-BR7390ahttps://github.com/Edward41666/umi-extensoes/releases/download/v1.0/anime-pt.mi (
-90aManhwa PT50apt-BR8300ahttps://github.com/Edward41666/umi-extensoes/releases/download/v1.0/manhwa-pt.mi (
+Umi Extens√µesUMI@e0a4872b471f827b0edb129934a0bfcc6c2cd15c7d27c7ffd2aa6c57332a4002".
+,https://github.com/Edward41666/umi-extensoes™¶
+π
+Tao Sect(eu.kanade.tachiyomi.extension.pt.taosectæ
+ehttps://github.com/Edward41666/umi-extensoes/releases/download/ext-v1/tachiyomi-pt.taosect-v1.6.3.apkUhttps://raw.githubusercontent.com/Edward41666/umi-extensoes/main/icons/pt.taosect.png"1.6(ìº21.6.38B0Àøøú˚„ìÒ
+Tao Sectpt-BR"https://taosect.com
+«
+
+Manga Stop*eu.kanade.tachiyomi.extension.pt.mangastop√
+hhttps://github.com/Edward41666/umi-extensoes/releases/download/ext-v1/tachiyomi-pt.mangastop-v1.6.15.apkWhttps://raw.githubusercontent.com/Edward41666/umi-extensoes/main/icons/pt.mangastop.png"1.6(üº21.6.158B4√‡¥áÆÜˇÈ
+Manga Stoppt-BR"https://mangastop.net
+√
+	OneReader*eu.kanade.tachiyomi.extension.pt.onereader¬
+ghttps://github.com/Edward41666/umi-extensoes/releases/download/ext-v1/tachiyomi-pt.onereader-v1.6.5.apkWhttps://raw.githubusercontent.com/Edward41666/umi-extensoes/main/icons/pt.onereader.png"1.6(ïº21.6.58B3¢«ﬁ≈ÿ˚À‡E	OneReaderpt-BR"https://onereader.net
+∂
+ToonBr'eu.kanade.tachiyomi.extension.pt.toonbrº
+dhttps://github.com/Edward41666/umi-extensoes/releases/download/ext-v1/tachiyomi-pt.toonbr-v1.6.2.apkThttps://raw.githubusercontent.com/Edward41666/umi-extensoes/main/icons/pt.toonbr.png"1.6(íº21.6.28B2‹àâ≥ëèÁµToonBrpt-BR"https://beta.toonbr.com
+«
+
+Tia Manhwa*eu.kanade.tachiyomi.extension.pt.tiamanhwa√
+hhttps://github.com/Edward41666/umi-extensoes/releases/download/ext-v1/tachiyomi-pt.tiamanhwa-v1.6.72.apkWhttps://raw.githubusercontent.com/Edward41666/umi-extensoes/main/icons/pt.tiamanhwa.png"1.6(ÿº21.6.728B4ØÁ—™Çµ˙πz
+Tia Manhwapt-BR"https://tiamanhwa.com
+Ã
+
+Anime Fire/eu.kanade.tachiyomi.animeextension.pt.animefire«
+lhttps://github.com/Edward41666/umi-extensoes/releases/download/ext-v1/aniyomi-pt.animefire-v14.7-release.apkWhttps://raw.githubusercontent.com/Edward41666/umi-extensoes/main/icons/pt.animefire.png"14(214.78B5›°ÓÑºÚ∏(
+Anime Firept-BR"https://animefire.plus
+Ÿ
+Better Anime1eu.kanade.tachiyomi.animeextension.pt.betteranimeÃ
+ohttps://github.com/Edward41666/umi-extensoes/releases/download/ext-v1/aniyomi-pt.betteranime-v14.11-release.apkYhttps://raw.githubusercontent.com/Edward41666/umi-extensoes/main/icons/pt.betteranime.png"14(214.118B8®Áú«÷ªÚÿCBetter Animept-BR"https://betteranime.net
+„
+Animes Digital3eu.kanade.tachiyomi.animeextension.pt.animesdigitalœ
+phttps://github.com/Edward41666/umi-extensoes/releases/download/ext-v1/aniyomi-pt.animesdigital-v14.4-release.apk[https://raw.githubusercontent.com/Edward41666/umi-extensoes/main/icons/pt.animesdigital.png"14(214.48B<ΩÁﬁ·èæÊ◊CAnimes Digitalpt-BR"https://animesdigital.org
+√
+Anitube-eu.kanade.tachiyomi.animeextension.pt.anitubeƒ
+khttps://github.com/Edward41666/umi-extensoes/releases/download/ext-v1/aniyomi-pt.anitube-v14.13-release.apkUhttps://raw.githubusercontent.com/Edward41666/umi-extensoes/main/icons/pt.anitube.png"14(214.138B3æàâøÇ¡ÙÇAnitubept-BR"https://www.anitube.vip
