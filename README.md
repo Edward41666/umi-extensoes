@@ -2,13 +2,18 @@
 
 Loja de extensões em português para o aplicativo **Umi** (fork open-source do Animetail/Mihon/Tachiyomi).
 
-**URL do índice (cole esta no Umi):**
+**URLs dos índices (protótipo `.pb`, um para cada tipo de loja no Umi):**
 
-```
-https://raw.githubusercontent.com/Edward41666/umi-extensoes/main/index.pb
-```
+- Mangá/manhwa (`NetworkExtensionStore`):
+  ```
+  https://raw.githubusercontent.com/Edward41666/umi-extensoes/main/index.pb
+  ```
+- Anime (`NetworkAnimeExtensionStore` — formato diferente, fontes no campo 9):
+  ```
+  https://raw.githubusercontent.com/Edward41666/umi-extensoes/main/index-anime.pb
+  ```
 
-O índice é um protobuf `NetworkExtensionStore` (formato de loja de extensões do Mihon).
+São dois arquivos porque o Umi usa modelos protobuf diferentes para loja de mangá e loja de anime.
 Os APKs ficam na release [`ext-v1`](https://github.com/Edward41666/umi-extensoes/releases/tag/ext-v1) e são assinados pela chave `Umi Extensions` (`e0a4872b...a4002`).
 
 ## Extensões disponíveis
@@ -29,16 +34,13 @@ Os APKs ficam na release [`ext-v1`](https://github.com/Edward41666/umi-extensoes
 
 1. Abra o Umi.
 2. Vá em **Configurações → Navegar**.
-3. Na seção **Fontes**, toque em **Repositório de extensões de mangás** (para mangá e manhwa) ou **Repositório de extensões de anime**.
-4. Toque em **+** (Adicionar loja de extensões).
-5. Cole a URL:
-   ```
-   https://raw.githubusercontent.com/Edward41666/umi-extensoes/main/index.pb
-   ```
-6. Confirme. A loja **Umi Extensões** aparece com as extensões disponíveis para instalar.
-7. Instale as extensões que quiser; ao abrir a primeira vez o Umi pode pedir confiança na assinatura — aceite (é a chave `Umi Extensions`).
+3. Na seção **Fontes**:
+   - **Repositório de extensões de mangás** → toque em **+** e cole `https://raw.githubusercontent.com/Edward41666/umi-extensoes/main/index.pb`
+   - **Repositório de extensões de anime** → toque em **+** e cole `https://raw.githubusercontent.com/Edward41666/umi-extensoes/main/index-anime.pb`
+4. Confirme. A loja **Umi Extensões** aparece com as extensões disponíveis para instalar.
+5. Instale as extensões que quiser; ao abrir a primeira vez o Umi pode pedir confiança na assinatura — aceite (é a chave `Umi Extensions`).
 
-O índice de mangá/manhwa e o de anime são o mesmo arquivo: o Umi filtra pelo tipo de pacote. Adicione a mesma URL nas duas seções se quiser extensões dos dois tipos.
+Use o arquivo certo em cada seção: `index.pb` na loja de mangá e `index-anime.pb` na loja de anime. Trocar os dois dá erro de decodificação.
 
 ## Observações
 
