@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Mangá PT",
+    "lang": "pt",
+    "baseUrl": "https://github.com/Edward41666/umi-extensoes/releases/download/v1.0/manga-pt.mi",
+    "latestVersion": 1,
+    "minAppVersion": 1
+  },
+  {
+    "name": "Anime PT",
+    "lang": "pt",
+    "baseUrl": "https://github.com/Edward41666/umi-extensoes/releases/download/v1.0/anime-pt.mi",
+    "latestVersion": 1,
+    "minAppVersion": 1
+  },
+  {
+    "name": "Manhwa PT",
+    "lang": "pt",
+    "baseUrl": "https://github.com/Edward41666/umi-extensoes/releases/download/v1.0/manhwa-pt.mi",
+    "latestVersion": 1,
+    "minAppVersion": 1
+  }
+]
