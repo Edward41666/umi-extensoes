@@ -1,6 +1,6 @@
 
-Umi ExtensÃµesUMI@e0a4872b471f827b0edb129934a0bfcc6c2cd15c7d27c7ffd2aa6c57332a4002".
-,https://github.com/Edward41666/umi-extensoesª×
+Umi ExtensÃµesUMI@e0a4872b471f827b0edb129934a0bfcc6c2cd15c7d27c7ffd2aa6c57332a4002"M
+,https://github.com/Edward41666/umi-extensoeshttps://discord.gg/3dwwKuq4Dvª×
 
 Ì
 
