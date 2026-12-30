@@ -1,6 +1,6 @@
 
-Umi ExtensÃµesUMI@e0a4872b471f827b0edb129934a0bfcc6c2cd15c7d27c7ffd2aa6c57332a4002".
-,https://github.com/Edward41666/umi-extensoesªÏ
+Umi ExtensÃµesUMI@e0a4872b471f827b0edb129934a0bfcc6c2cd15c7d27c7ffd2aa6c57332a4002"M
+,https://github.com/Edward41666/umi-extensoeshttps://discord.gg/3dwwKuq4DvªÏ
 ¹
 Tao Sect(eu.kanade.tachiyomi.extension.pt.taosect¾
 ehttps://github.com/Edward41666/umi-extensoes/releases/download/ext-v1/tachiyomi-pt.taosect-v1.6.3.apkUhttps://raw.githubusercontent.com/Edward41666/umi-extensoes/main/icons/pt.taosect.png"1.6(“¼21.6.38B0Ë¿¿œûã“ñ
