@@ -102,8 +102,8 @@ jobs:
           p2 = "gradle/libs.versions.toml"
           t = open(p2).read()
           t = t.replace(
-              'injekt-core = { module = "com.github.inorichi.injekt", version = "65b0440" }',
-              'injekt-core = { module = "uy.kohesive.injekt", version = "1.16.1" }',
+              'injekt-core = { module = "com.github.inorichi.injekt:injekt-core", version = "65b0440" }',
+              'injekt-core = { module = "uy.kohesive.injekt:injekt-core", version = "1.16.1" }',
           )
           open(p2, "w").write(t)
           PY
