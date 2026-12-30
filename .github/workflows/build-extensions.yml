@@ -98,6 +98,14 @@ jobs:
           )
           s = s[:start] + replacement + s[end:]
           open(p, "w").write(s)
+
+          p2 = "gradle/libs.versions.toml"
+          t = open(p2).read()
+          t = t.replace(
+              'injekt-core = { module = "com.github.inorichi.injekt", version = "65b0440" }',
+              'injekt-core = { module = "uy.kohesive.injekt", version = "1.16.1" }',
+          )
+          open(p2, "w").write(t)
           PY
 
       - name: Set up Java
