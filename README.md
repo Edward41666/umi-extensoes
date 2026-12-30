@@ -16,6 +16,8 @@ Loja de extensões em português para o aplicativo **Umi** (fork open-source do 
 São dois arquivos porque o Umi usa modelos protobuf diferentes para loja de mangá e loja de anime.
 Os APKs ficam na release [`ext-v1`](https://github.com/Edward41666/umi-extensoes/releases/tag/ext-v1) e são assinados pela chave `Umi Extensions` (`e0a4872b...a4002`).
 
+**Comunidade:** [Discord do Umi](https://discord.gg/3dwwKuq4Dv)
+
 ## Extensões disponíveis
 
 | Tipo | Extensão | Fonte | Aviso de conteúdo |
