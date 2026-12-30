@@ -1,0 +1,159 @@
+name: Build Umi extensions
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  manga:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout extension sources (manga/manhwa)
+        uses: actions/checkout@v4
+        with:
+          repository: keiyoushi/extensions-source
+          ref: 1dea1ccd57d97af9ff37b1ab66b62ad1d599df87
+          path: manga
+
+      - name: Limit modules
+        working-directory: manga
+        run: |
+          python3 - <<'PY'
+          p = "settings.gradle.kts"
+          s = open(p).read()
+          s = s.replace("loadAllIndividualExtensions()", "\n".join([
+              'loadIndividualExtension("pt", "taosect")',
+              'loadIndividualExtension("pt", "mangastop")',
+              'loadIndividualExtension("pt", "onereader")',
+              'loadIndividualExtension("pt", "toonbr")',
+              'loadIndividualExtension("pt", "tiamanhwa")',
+          ]), 1)
+          open(p, "w").write(s)
+          PY
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: 25
+          distribution: temurin
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Write signing key
+        working-directory: manga
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: echo "$KEYSTORE_B64" | base64 -d > signingkey.jks
+
+      - name: Build manga extensions
+        working-directory: manga
+        env:
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          ALIAS: ${{ secrets.ALIAS }}
+        run: |
+          ./gradlew :src:pt:taosect:assembleRelease :src:pt:mangastop:assembleRelease :src:pt:onereader:assembleRelease :src:pt:toonbr:assembleRelease :src:pt:tiamanhwa:assembleRelease --stacktrace
+
+      - name: Collect APKs
+        working-directory: manga
+        run: |
+          mkdir -p ../dist-manga
+          find src -path "*/outputs/apk/release/*.apk" -exec cp -v {} ../dist-manga/ \;
+          ls -la ../dist-manga
+
+      - name: Upload manga APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-manga
+          path: dist-manga/*.apk
+
+  anime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout extension sources (anime)
+        uses: actions/checkout@v4
+        with:
+          repository: aniyomiorg/aniyomi-extensions
+          ref: ad842e164582c7ba4fa267c8678ee0c95c029bfc
+          path: anime
+
+      - name: Limit modules
+        working-directory: anime
+        run: |
+          python3 - <<'PY'
+          p = "settings.gradle.kts"
+          s = open(p).read()
+          start = s.index("if (System.getenv(\"CI\")")
+          end = s.index("fun loadAllIndividualExtensions()")
+          replacement = (
+              'include(":src:pt:animefire")\n'
+              'include(":src:pt:betteranime")\n'
+              'include(":src:pt:animesdigital")\n'
+              'include(":src:pt:anitube")\n\n'
+          )
+          s = s[:start] + replacement + s[end:]
+          open(p, "w").write(s)
+          PY
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: 17
+          distribution: temurin
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Write signing key
+        working-directory: anime
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: echo "$KEYSTORE_B64" | base64 -d > signingkey.jks
+
+      - name: Build anime extensions
+        working-directory: anime
+        env:
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          ALIAS: ${{ secrets.ALIAS }}
+        run: |
+          ./gradlew :src:pt:animefire:assembleRelease :src:pt:betteranime:assembleRelease :src:pt:animesdigital:assembleRelease :src:pt:anitube:assembleRelease --stacktrace
+
+      - name: Collect APKs
+        working-directory: anime
+        run: |
+          mkdir -p ../dist-anime
+          find src -path "*/outputs/apk/release/*.apk" -exec cp -v {} ../dist-anime/ \;
+          ls -la ../dist-anime
+
+      - name: Upload anime APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-anime
+          path: dist-anime/*.apk
+
+  publish:
+    runs-on: ubuntu-latest
+    needs: [manga, anime]
+    timeout-minutes: 15
+    steps:
+      - name: Download all APKs
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: apk-*
+          merge-multiple: true
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la dist
+          gh release view ext-v1 -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create ext-v1 -R "$GITHUB_REPOSITORY" --title "Umi Extensoes v1" --notes "Extensoes de conteudo Umi (manga, manhwa, anime). Fontes upstrean Apache-2.0. Instale pelo Umi > Configuracoes > Fontes > lojas de extensoes."
+          find dist -name "*.apk" -print0 | xargs -0 gh release upload ext-v1 -R "$GITHUB_REPOSITORY" --clobber
